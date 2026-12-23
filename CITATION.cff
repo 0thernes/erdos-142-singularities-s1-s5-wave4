@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "Wave-4 Pure-Kernel Formalization Across the Five Grand Singularities (S1–S5) of the Erdős Problem #142 Battlespace"
+message: "If you use this Lean 4.36.0 formalization, exact-integer oracle, or AMS-LaTeX monograph, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-23"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-singularities-s1-s5-wave4"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+    website: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Szemeredi theorem"
+  - "Lean 4"
+  - "formal verification"
+  - "3D corners"
+  - "2D squares"
+  - "box norms"
+  - "entropic Ruzsa triangle inequality"
+  - "GGMT"
+  - "polynomial Szemeredi"
+  - "intersective polynomials"
+  - "Gowers U4 inverse"
+  - "Baker-Campbell-Hausdorff"
+  - "Sherali-Adams"
+  - "Lasserre hierarchy"
+  - "Kelley-Meka"
+  - "Shannon capacity"

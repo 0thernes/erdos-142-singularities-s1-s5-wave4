@@ -1,0 +1,27 @@
+{
+  "title": "Wave-4 Pure-Kernel Formalization Across the Five Grand Singularities (S1–S5) of the Erdős Problem #142 Battlespace",
+  "description": "Zero-Mathlib, zero-floating-point Lean 4.36.0 formalization, AST-audited pure-integer verification oracle, and AMS-LaTeX monograph attacking structural barriers across the five grand singularities (S1–S5) of the Erdős Problem #142 battlespace: S1 (box^3 flat-box exponential blindspot, NOF discrepancy, 3D corners, 2D squares), S2 (zero-log non-abelian finite-group GGMT entropic Ruzsa triangle inequality, universal Z-boundary Shannon entropy leakage, constructive Ruzsa Covering Lemma), S3 (Berend-Bilu mod-8 refutation, all-modulus rootless intersective polynomial Q(y), quadratic Sarkozy sqrt bound, 4-term PET, multi-polynomial and quintic p=101 resonance extremals), S4 (all-prime p>=5 trilinear integration, characteristic-3 classical integrability iff 3|c_iii, Tao-Ziegler non-classical Z/9Z cubic phase, alternating det_3 obstruction, zero-division 20-variable Step-4 BCH on UT_5(Z)), and S5 (exact SA_2 = 4N/7 vs Lasserre PSD 2N(7-N)<0 for N>=8, all-p Kelley-Meka L^p moment boost, 4-factor log-loss collapse, p-adic valuation sphere refutation, carry-coupled gains, and seven new D=8 odd-cycle Shannon capacity records C_63..C_81). Erdős Problem #142 and asymptotic S1-S5 remain OPEN. Not peer reviewed; AI assistance disclosed.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Erdős Problem 142",
+    "Szemerédi theorem",
+    "Lean 4",
+    "formal verification",
+    "box norms",
+    "entropic Ruzsa triangle inequality",
+    "intersective polynomials",
+    "Baker-Campbell-Hausdorff",
+    "Sherali-Adams",
+    "Lasserre hierarchy",
+    "Shannon capacity"
+  ],
+  "notes": "Not peer reviewed. AI-assisted mathematical formalization and verification under human direction (Alexander Stephen Donahue, ORCID 0009-0006-8168-9648). Code: Apache-2.0; Monograph/Docs: CC-BY-4.0."
+}

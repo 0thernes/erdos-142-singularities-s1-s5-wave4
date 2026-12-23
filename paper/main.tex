@@ -1,0 +1,744 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds\do\_\do\-\do\/\do\.}
+\makeatother
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\raggedbottom
+\emergencystretch=3em
+\hbadness=10000
+\vbadness=10000
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\UT}{\mathrm{UT}}
+\newcommand{\SA}{\mathrm{SA}}
+\newcommand{\LP}{\mathrm{LP}}
+
+\title[Wave-4 Pure-Kernel Formalization Across Singularities S1--S5]{%
+A Zero-Mathlib Lean~4 Formalization Across the Five Grand Singularities
+($S_1$--$S_5$) of the Erd\H{o}s Problem \#142 Battlespace}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \url{https://github.com/0thernes/erdos-142-singularities-s1-s5-wave4}.
+All formalized theorems are machine-checked in zero-Mathlib Lean~4.36.0 with
+\texttt{autoImplicit = false}, \texttt{warningAsError = true}, zero \texttt{sorry},
+zero \code{native_decide}, zero custom axioms, verified by \texttt{leanchecker --fresh}
+and an independent AST-audited zero-float integer Python oracle.}
+
+\subjclass[2020]{Primary 11B25, 11B30, 05D10; Secondary 11C08, 17B01, 68V15, 68V20, 94A17}
+\keywords{Erd\H{o}s Problem \#142, Szemer\'edi's theorem, 3D corners, axis-aligned squares,
+box norms, NOF discrepancy, entropic Ruzsa triangle inequality, non-abelian GGMT,
+intersective polynomials, polynomial Szemer\'edi, Gowers $U^4$ inverse, non-classical cubic
+phases, Baker--Campbell--Hausdorff, Sherali--Adams, Lasserre hierarchy, Kelley--Meka,
+Shannon capacity, Lean~4 formal verification}
+
+\date{December 23, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a
+$k$-term arithmetic-progression-free subset of $\{1,\dots,N\}$, and whether
+$r_k(N) = o(N/\log N)$ for all $k \ge 3$. Erd\H{o}s Problem \#142 and the asymptotic forms of its
+five surrounding structural singularities ($S_1$--$S_5$) remain \textbf{OPEN WORLDWIDE}.
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization
+(\code{0thernes/erdos-142-singularities-s1-s5-wave4}: $11$ Lean files, $8{,}617$ lines,
+$390$ declarations / $278$ theorems, $64/64$ crown declarations audited strictly
+within \texttt{[propext, Classical.choice, Quot.sound]}, replayed via
+\code{leanchecker --fresh}) establishing unconditional structural theorems, exact finite
+extremals, formal barrier certificates, and constructive records across all five singularities:
+\textbf{($S_1$)}~all-$n$ exponential $\square^3$ flat-box blindspot ($N^6$ vs.\ $\le N^5$, decay
+$\le 2^{-n/2}$) via pure-integer Walsh--Parseval and $3$-party NOF discrepancy lower bounds,
+all-$n \ge 1$ $3\mathrm{D}$ corners $3 c_3(\F_3^n) \le 2\cdot 27^n$ (with a self-contained
+cross-check of $c_3(\Z/3\Z)=18$ credited to \code{0TH-2026-085}), all-$n$ axis-aligned squares
+$4\,\mathrm{sq}_2(\F_2^n) \le 3\cdot 4^n$ (exact $3,12$ for $n=1,2$), and exact cyclic squares
+$\mathrm{sq}_2(\Z/N\Z) = 3,6,10,16$ ($N=2..5$);
+\textbf{($S_2$)}~a zero-log pure-integer proof of the \emph{non-abelian} finite-group GGMT
+entropic Ruzsa triangle inequality for every finite group $G$ alongside exact subgroup
+zero-distance, sharp additive energy $3E(A) \le 2|A|^3+|A|$ (attained by every AP), universal
+$\Z$-boundary Shannon entropy leakage $4^{k^2} N(U_A - U_A') \le (3k)^{k^2}$ ($\ge \log_2(4/3)$
+bits $\forall k \ge 2$), and a constructive Ruzsa Covering Lemma on $\Z$;
+\textbf{($S_3$)}~universal mod-$8$ refutation of the Berend--Bilu false friend
+$(y^2-2)(y^2-3)(y^2-6)$, constructive proof via CRT and odd-prime/$2$-adic Hensel lifting that
+$Q(y) = (y^2-13)(y^2-17)(y^2-221)$ is rootless over $\Q$ yet solvable modulo every $m \ge 1$,
+all-odd-prime quadratic S\'ark\"ozy $|A|^2 \le p$, $4$-term PET degree-lowering for
+$\{0,y,2y,y^2\}$, and pure-kernel extremals for $\{0,y,y^2\}$ ($p=3..23$, witness $29$),
+$\{0,y,2y,y^3\}$ ($p=5..17$, witness $19$), and quintic S\'ark\"ozy ($p=11,31,41$ exact; witnesses
+$61,71$; $20$-point resonance spike at $p=101$);
+\textbf{($S_4$)}~all-prime $p \ge 5$ symmetric trilinear integration, exact characteristic-$3$
+classical cubic integrability iff $3 \mid c_{iii}$, Tao--Ziegler non-classical $\Z/9\Z$ cubic
+phase $\varphi(x)=2(x \bmod 3)$, global Freiman $2$-homomorphism affineness, alternating $\det_3$
+obstruction, and a zero-division $20$-variable pure-integer Step-$4$ Baker--Campbell--Hausdorff
+identity on $\UT_5(\Z)$ (scale $1{,}327{,}104$) with nontrivial step-$4$ bracket $=2$; and
+\textbf{($S_5$)}~exact all-odd-$N$ $\LP_1 = \mathrm{Local}_2 = 2N/3$ and lifted Sherali--Adams
+$\SA_2 = 4N/7$ ($N \ge 5$, strict gap $r_3(\Z/7\Z)=3<4$), exact Lasserre Level-$1$ Schur form
+$49\cdot\mathbf{1}^\top(Y-xx^\top)\mathbf{1}=2N(7-N) < 0$ for every $N \ge 8$ (sharp threshold
+$N=7$), all-$p \ge 1$ Kelley--Meka $L^p$ moment boosting and $4$-factor collapse, $p$-adic sphere
+refutation, carry-coupled $3$-AP-free gains ($M=4,5,6$), and seven new $D=8$ odd-cycle Shannon
+capacity records ($C_{63}, C_{65}, C_{67}, C_{69}, C_{73}, C_{77}, C_{81}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Live 2026 Frontier Context, and Epistemic Scope}
+
+Erd\H{o}s Problem \#142~\cite{ErdosTuran1936,BloomErdosProblems} asks for an asymptotic formula for
+$r_k(N)$---the maximum cardinality of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of
+$\{1,\dots,N\}$---and in particular whether $r_k(N) = o(N/\log N)$ for every $k \ge 3$, which would
+resolve the Erd\H{o}s--Tur\'an conjecture that every set of positive integers with divergent
+reciprocal sum contains arbitrarily long arithmetic progressions. Recent years have seen major
+asymptotic breakthroughs across additive combinatorics: Kelley and Meka~\cite{KelleyMeka2023}
+(refined by Bloom and Sisask~\cite{BloomSisask2023}) established $r_3(N) \le N \exp(-c(\log N)^{1/9})$;
+Gowers, Green, Manners, and Tao~\cite{GGMT2023,GGMT2024} resolved Marton's Polynomial Freiman--Ruzsa
+(PFR) conjecture over finite-torsion abelian groups via entropic Ruzsa distance; Leng, Sah, and
+Sawhney~\cite{LengSahSawhney2024} proved quasipolynomial bounds for $r_k(N)$ ($k \ge 5$); Jaber,
+Liu, Lovett, Ostuni, and Sawhney~\cite{JLLOS2025} established quasipolynomial bounds for $2\mathrm{D}$
+corners; and in late 2026, Sarah Peluse~\cite{Peluse2026}, Luka Mili\'cevi\'c~\cite{Milicevic2026},
+and Ben Green and Sarah Peluse~\cite{GreenPeluse2026} dramatically advanced higher-order Gowers
+inverse theory over $\F_p^n$, culminating in a polynomial inverse theorem for the
+$U^4(\F_p^n)$-norm~\cite{GreenPeluse2026}.
+
+Despite these advances, five deep structural singularities surround Erd\H{o}s Problem \#142:
+\begin{itemize}
+  \item \textbf{$S_1$ (3D Corners, Axis-Aligned Squares \& $\square^3$ / NOF Barrier):} Passing from
+  $2\mathrm{D}$ corners to $3\mathrm{D}$ corners or $2\mathrm{D}$ axis-aligned squares hits the
+  exponential blindness of flat-box products to degree-$3$ box norms and $3$-party Number-on-Forehead
+  (NOF) discrepancy.
+  \item \textbf{$S_2$ (Integer PFR \& Non-Abelian Entropic Geometry):} Unlike bounded-torsion groups
+  where subgroups have zero entropic Ruzsa self-distance, every finite subset $A \subset \Z$ of size
+  $k \ge 2$ leaks strictly positive Shannon entropy in $U_A - U_A'$ due to the absence of nontrivial
+  finite subgroups in $\Z$.
+  \item \textbf{$S_3$ (Multi-Polynomial Szemer\'edi \& Intersective Obstructions):} Extending
+  linear progressions to polynomial progressions encounters purely local-global arithmetic
+  phenomena (rootless intersective polynomials, prime-power Hensel lifting, PET degree-lowering, and
+  higher-power residue resonances).
+  \item \textbf{$S_4$ (Higher-Order Gowers $U^4$/$U^5$ Inverse, Low Characteristic \& Step-$4$ Nilmanifolds):}
+  Moving from $U^3$ to $U^4$/$U^5$ encounters non-classical cubic phases in characteristic $3$
+  (Tao--Ziegler~\cite{TaoZiegler2012}), symmetry obstructions on Freiman trihomomorphisms, and
+  degree-$4$ non-abelian commutator algebra in step-$4$ nilpotent Lie groups ($\UT_5(\Z)$).
+  \item \textbf{$S_5$ (Erd\H{o}s \#142 Stage-$1$ Relaxation Hierarchy, Kelley--Meka Bottleneck \& Shannon Capacity):}
+  Understanding exact convex-hierarchy thresholds ($\LP_1$, $\SA_2$, Lasserre PSD), exact
+  Kelley--Meka $L^p$ moment boosting, $p$-adic vs.\ carry-coupled Behrend barriers, and strong-product
+  Shannon capacities $\Theta(C_n)$ directly illuminates the combinatorial boundaries of $r_k(N)$.
+\end{itemize}
+
+\begin{remark}[Honest Epistemic Boundaries and Attribution]
+\textbf{Erd\H{o}s Problem \#142 (\$10,000), the asymptotic forms of $S_1$--$S_5$, integer $r_k(N)$
+asymptotics, Rankin's exponent $1/\lceil\log_2 k\rceil$, and exact odd-cycle Shannon capacities
+$\Theta(C_n)$ ($n \ge 7$) remain OPEN WORLDWIDE.} Every theorem stated in Sections~2--7 is an
+explicitly scoped, unconditional theorem machine-checked in zero-Mathlib Lean~4.36.0. Cross-pillar
+couplings in Section~8 are explicitly marked \code{REDUCTION_ONLY}. Within Pillar~$S_1$,
+\code{c3_Z3_exact_eq_18} ($c_3(\Z/3\Z)=18$) is included as a self-contained pure-kernel cross-check
+credited to prior archive entry \code{0TH-2026-085}
+(\code{0thernes/erdos-142-karam-z4-exponential-and-extremals}, which also closed $c_3(\Z/4\Z)=42$)
+and is not double-counted as a new result here. This manuscript is \textbf{not peer reviewed};
+AI-assisted proof engineering and verification under human direction are disclosed in Section~8.
+\end{remark}
+
+\section{Pure-Integer Analytic and Number-Theoretic Core}
+
+To eliminate real-number and floating-point dependencies completely from our trusted kernel base,
+\code{Wave4Singularities/Core.lean} develops exact integer and natural-number replacements for
+analytic inequalities, information-theoretic convexity, and $p$-adic root lifting.
+
+\begin{theorem}[Exact Integer Core Inequalities and Local-Global Lifting]
+\label{thm:core}
+In zero-Mathlib Lean~4.36.0 (\code{Core.lean}), the following hold unconditionally:
+\begin{enumerate}
+  \item \emph{(Exact Cauchy--Schwarz, \code{int_cauchy_schwarz}):} For every finite list $L$ and
+  functions $f,g : \alpha \to \Z$,
+  \[
+    \Bigl(\sum_{x \in L} f(x) g(x)\Bigr)^2
+    \;\le\;
+    \Bigl(\sum_{x \in L} f(x)^2\Bigr)\Bigl(\sum_{x \in L} g(x)^2\Bigr).
+  \]
+  \item \emph{(Weighted AM--GM, \code{nat_weighted_am_gm_list}):} For every list $L$ and
+  $w, a : \alpha \to \N$ with $W = \sum_{x \in L} w(x)$,
+  \[
+    W^W \prod_{x \in L} a(x)^{w(x)} \;\le\; \Bigl(\sum_{x \in L} w(x) a(x)\Bigr)^W.
+  \]
+  \item \emph{(Zero-Log Gibbs Inequality, \code{zero_log_gibbs_inequality}):} For every list $L$
+  and weights $p, q : \alpha \to \N$ with $P = \sum_{x \in L} p(x)$, $Q = \sum_{x \in L} q(x)$,
+  and $p(x) > 0 \implies q(x) > 0$,
+  \[
+    P^P \prod_{x \in L} q(x)^{p(x)} \;\le\; Q^P \prod_{x \in L} p(x)^{p(x)}.
+  \]
+  \item \emph{(Constructive CRT and Hensel Lifting, \code{crt_poly_root},
+  \code{hensel_lift_odd_prime_quad}, \code{hensel_lift_two_adic_quad}):}
+  Coprime modular polynomial roots combine constructively via the extended Euclidean algorithm
+  (\code{extGcd_spec}); for every odd prime $p$ and $a \in \Z$ with $p \nmid a$, any root
+  $r^2 \equiv a \pmod{p}$ lifts to $r_e^2 \equiv a \pmod{p^e}$ for every $e \ge 1$; and for every
+  $a \equiv 1 \pmod 8$, $y^2 \equiv a \pmod{2^e}$ admits a solution for every $e \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item~(1) follows from the exact Lagrange double-sum identity
+$\sum_{x,y} (f(x)g(y) - f(y)g(x))^2 \ge 0$. Item~(2) is established by exact Bernoulli-type
+induction on $W = \sum w(x)$ using the binomial inequality $(u+v)^{u+v} a^u b^v \le (ua+vb)^{u+v}$
+in $\N$. Item~(3) applies~(2) to cleared denominators via $a(x) = q(x)\prod_{y \ne x} p(y)$ (on
+the support $\{x \in L : p(x) > 0\}$). Item~(4) lifts roots inductively using modular inverses of
+$2r \pmod{p}$ for odd $p$ and of $r$ modulo $2$ with the extra factor of $2$ in
+$(r + 2^{e-1} t)^2 \equiv r^2 + 2^e r t \pmod{2^{e+1}}$ for $e \ge 3$.
+\end{proof}
+\FloatBarrier
+
+\section{Pillar \texorpdfstring{$S_1$}{S1}: \texorpdfstring{$\square^3$}{Box3} Flat-Box Blindspot, NOF Discrepancy, 3D Corners, and 2D Squares}
+
+\code{Wave4Singularities/S1CornersSquaresNOF.lean} formalizes the structural barrier separating
+$2\mathrm{D}$ Gowers/box-norm methods from $3\mathrm{D}$ corners and axis-aligned squares, alongside
+universal density upper bounds and exact finite extremals.
+
+\begin{theorem}[All-$n$ Exponential $\square^3$ Flat-Box Blindspot and NOF Discrepancy]
+\label{thm:s1-box}
+Let $n \ge 0$, $N = 2^n$, and define the product-coupled trilinear sign function
+$f_n : \{0,\dots,N-1\}^3 \to \{-1,+1\}$ by
+$f_n(x,y,z) = (-1)^{\langle x,y\rangle_2 \oplus \langle y,z\rangle_2 \oplus \langle z,x\rangle_2}$,
+where $\langle \cdot,\cdot\rangle_2$ is the $\F_2^n$ dot product. Then:
+\begin{enumerate}
+  \item \emph{(Maximal $\square^3$ Norm, \code{box3_product_coupled_eq_one}):} For all
+  $x_0,x_1,y_0,y_1,z_0,z_1 \in \N$, every $8$-corner octuple product satisfies
+  $\prod_{\varepsilon \in \{0,1\}^3} f_n(x_{\varepsilon_1}, y_{\varepsilon_2}, z_{\varepsilon_3}) = 1$
+  (proved with \emph{zero} Lean axioms \texttt{[]}); hence the normalized $\square^3$ box norm
+  attains its absolute maximum $\|f_n\|_{\square^3}^8 = 1$ (unnormalized $N^6$).
+  \item \emph{(Pure-Integer Walsh--Parseval, \code{walsh_parseval_exact}):} For every
+  $w : \N \to \Z$, $\sum_{t < N} \widehat{w}(t)^2 = N \sum_{z < N} w(z)^2$.
+  \item \emph{(Exponential Flat-Box Blindspot, \code{box3_flat_box_exponential_blindspot_all_n}):}
+  For all bounded functions $u, v, w : \N \to \Z$ satisfying $u(x)^2, v(y)^2, w(z)^2 \le 1$,
+  \[
+    \Bigl(\sum_{x,y,z < N} u(x)\,v(y)\,w(z)\,f_n(x,y,z)\Bigr)^2 \;\le\; N^5.
+  \]
+  Consequently, the normalized correlation with every rank-$1$ flat box $u(x)v(y)w(z)$ decays
+  exponentially as $N^{-1/2} = 2^{-n/2}$ despite $\|f_n\|_{\square^3} = 1$.
+  \item \emph{(NOF Discrepancy Lower Bound, \code{nof_discrepancy_communication_lb}):}
+  Any $c$-bit deterministic communication protocol partitioning a domain $D$ into $2^c$ monochromatic
+  cylinders of signed discrepancy at most $\Delta$ satisfies
+  $\bigl|\sum_{x \in D} g(x)\bigr| \le 2^c \Delta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), expanding $(-1)^{\langle x,y\rangle_2 \oplus \langle y,z\rangle_2 \oplus \langle z,x\rangle_2}$
+cancels every pairwise term twice across the eight corners of any $3\mathrm{D}$ box. For~(3),
+rearranging the $z$-sum gives
+$\sum_{z<N} w(z)(-1)^{\langle x \oplus y, z\rangle_2} = \widehat{w}(x \oplus y)$. Applying
+Cauchy--Schwarz (\code{int_cauchy_schwarz}) over $x$, then over $y$, and using bijection invariance
+of $y \mapsto x \oplus y$ with Walsh--Parseval~(2) yields $\mathrm{corr}^2 \le N \cdot N \cdot (N^2 \cdot N) = N^5$.
+\end{proof}
+
+\begin{theorem}[3D Corners in $\F_3^n$ and Exact Axis-Aligned Squares over $\F_2^n$ and $\Z/N\Z$]
+\label{thm:s1-extremals}
+Let $c_3(G)$ denote the maximum size of a subset of $G^3$ containing no nontrivial $3\mathrm{D}$ corner
+$(x,y,z), (x+d,y,z), (x,y+d,z), (x,y,z+d)$ ($d \ne 0$), and let $\mathrm{sq}_2(G)$ denote the maximum
+size of a subset of $G^2$ containing no nontrivial axis-aligned square
+$(x,y), (x+d,y), (x,y+d), (x+d,y+d)$ ($d \ne 0$). Then:
+\begin{enumerate}
+  \item \emph{(All-$n$ $3\mathrm{D}$ Corners in $\F_3^n$, \code{c3_f3_all_n_ge_1_two_thirds}):}
+  For every $n \ge 1$, $3 \cdot c_3(\F_3^n) \le 2 \cdot 27^n$ (obtained by fibering over $\F_3^{n-1}$
+  from the self-contained cross-check $c_3(\Z/3\Z) = 18$, \code{c3_Z3_exact_eq_18}, credited to
+  \code{0TH-2026-085}).
+  \item \emph{(All-$n$ Squares in $\F_2^n$, \code{sq2_f2_universal_three_quarters_all_n},
+  \code{sq2_f2_exact_n1_and_n2}):}
+  For every $n \ge 1$, $4 \cdot \mathrm{sq}_2(\F_2^n) \le 3 \cdot 4^n$, which is sharp at $n=1$
+  ($\mathrm{sq}_2(\F_2^1)=3$) and $n=2$ ($\mathrm{sq}_2(\F_2^2)=12$).
+  \item \emph{(Exact Cyclic Squares $N = 2..5$, \code{sq2_Z5_upper_16},
+  \code{sq2_cyclic_exact_N2_to_N5}):}
+  $\mathrm{sq}_2(\Z/2\Z)=3$, $\mathrm{sq}_2(\Z/3\Z)=6$, $\mathrm{sq}_2(\Z/4\Z)=10$, and
+  $\mathrm{sq}_2(\Z/5\Z)=16$ (Table~\ref{tab:s1-sq}), proved by proved-sound branch-and-bound
+  bitmask exhaustion inside the Lean kernel with zero \code{native_decide}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Pure-kernel exact axis-aligned square-free extremals $\mathrm{sq}_2(G)$
+(\code{S1CornersSquaresNOF.lean}).}
+\label{tab:s1-sq}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Group $G$ & $|G|^2$ & Exact $\mathrm{sq}_2(G)$ & Density & Certified Extremal Witness / Proof Method \\
+\midrule
+$\F_2^1 \cong \Z/2\Z$ & $4$  & $3$  & $0.7500$ & $\{(0,0),(0,1),(1,0)\}$; $4|A| \le 3\cdot 4^n$ sharp \\
+$\F_2^2$              & $16$ & $12$ & $0.7500$ & $12$-pt witness; $4|A| \le 3\cdot 4^n$ sharp \\
+$\Z/3\Z$              & $9$  & $6$  & $0.6667$ & $6$-pt witness + proved-sound bitmask search \\
+$\Z/4\Z$              & $16$ & $10$ & $0.6250$ & $10$-pt witness + proved-sound bitmask search \\
+$\Z/5\Z$              & $25$ & $16$ & $0.6400$ & $16$-pt witness + proved-sound bitmask search \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Pillar \texorpdfstring{$S_2$}{S2}: Zero-Log Non-Abelian GGMT Triangle and \texorpdfstring{$\Z$}{Z}-Boundary Shannon Leakage}
+
+In \code{Wave4Singularities/S2EntropicPFRBoundary.lean}, we encode discrete Shannon entropy in pure
+natural-number arithmetic via the \emph{unnormalized exponential negentropy}
+\[
+  N(D, w) \;:=\; \prod_{d \in D} w(d)^{w(d)} \qquad (0^0 := 1).
+\]
+For a distribution $p(d) = w(d)/W$ with $W = \sum_{d \in D} w(d)$, one has
+$\log N(D, w) = W \log W - W H(p)$, so every linear Shannon entropy inequality translates without
+loss into an exact polynomial inequality in $\N$.
+
+\begin{theorem}[Zero-Log Non-Abelian Finite-Group GGMT Entropic Ruzsa Triangle Inequality]
+\label{thm:s2-ggmt}
+Let $G = (\{0,\dots,n-1\}, \cdot, {}^{-1}, e)$ be \emph{any} finite group (\code{FinGroup n},
+\emph{not} assumed abelian), and let $w_X, w_Y, w_Z : \{0,\dots,n-1\} \to \N$ be arbitrary
+nonnegative weight functions with total masses $W_X, W_Y, W_Z$. Define the difference-convolution
+distribution $(w_A \ominus w_B)(g) = \sum_{x \cdot y^{-1} = g} w_A(x)\, w_B(y)$. Then
+(\code{FinGroup.ggmt_entropic_ruzsa_triangle_zero_log}):
+\[
+  N(w_X \ominus w_Y)^{W_Z} \cdot N(w_Y \ominus w_Z)^{W_X}
+  \;\le\;
+  W_Y^{W_X W_Y W_Z} \cdot N(w_X \ominus w_Z)^{W_Y} \cdot N(w_Y)^{W_X W_Z}.
+\]
+Taking logarithms divides out $W_X W_Y W_Z$ and yields the exact non-abelian entropic Ruzsa
+triangle inequality $H(X Z^{-1}) + H(Y) \le H(X Y^{-1}) + H(Y Z^{-1})$, equivalently
+$d_{\mathrm{ent}}(X, Z) \le d_{\mathrm{ent}}(X, Y) + d_{\mathrm{ent}}(Y, Z)$.
+Moreover, for every subgroup $H \le G$ with uniform indicator $u_H$ of size $|H|$,
+$N(u_H \ominus u_H) = |H|^{|H|^2}$ (\code{FinGroup.subgroup_zero_entropic_ruzsa_distance}),
+certifying exact zero entropic Ruzsa self-distance $d_{\mathrm{ent}}(U_H, U_H) = 0$.
+\end{theorem}
+
+\begin{proof}
+We first prove zero-log Shannon subadditivity (\code{zero_log_shannon_subadditivity}) and
+strong subadditivity (\code{zero_log_strong_subadditivity}) directly from
+\code{zero_log_gibbs_inequality} (Theorem~\ref{thm:core}(3)). Now form the independent triple
+$(X, Y, Z)$ on $G^3$ and apply the bijection
+$\Phi : G^3 \to G^3$, $\Phi(x, y, z) = (x y^{-1},\; y z^{-1},\; y)$
+(valid in \emph{every} non-abelian group because $x = (x y^{-1}) y$ and $z = (y z^{-1})^{-1} y$,
+with $x z^{-1} = (x y^{-1})(y z^{-1})$ determined strictly by the first two coordinates!). Applying
+strong subadditivity to the image variables $(A, B, C) = (X Y^{-1}, Y Z^{-1}, Y)$ conditioned on
+$A \cdot B = X Z^{-1}$ yields the exact pure-$\N$ inequality after cancelling common mass factors.
+\end{proof}
+
+\begin{theorem}[Sharp Additive Energy and Universal $\Z$-Boundary Shannon Entropy Leakage]
+\label{thm:s2-z-leakage}
+Let $A \subset \Z$ be any strictly sorted finite list of cardinality $k = |A|$, let
+$r_{A-A}(d) = |\{(x,y) \in A^2 : x - y = d\}|$ be its difference representation function on any
+nodup superset $D \supseteq A - A$, and let $E(A) = \sum_{d \in D} r_{A-A}(d)^2$ be its additive
+energy. Then:
+\begin{enumerate}
+  \item \emph{(Sharp Maximum Additive Energy, \code{exact_max_additive_energy_Z},
+  \code{ap_attains_max_additive_energy_Z}):}
+  $3 E(A) \le 2 k^3 + k$, with exact equality $3 E(A) = 2 k^3 + k$ for every arithmetic
+  progression $A = \{a + i d : 0 \le i < k\}$ ($d > 0$).
+  \item \emph{(Universal $\Z$-Boundary Shannon Entropy Leakage,
+  \code{z_boundary_shannon_entropy_leakage_all_sets}):}
+  In sharp contrast to finite subgroups (Theorem~\ref{thm:s2-ggmt}), \emph{every} finite subset
+  $A \subset \Z$ satisfies
+  \[
+    (3 k^2)^{k^2} \, N(D, r_{A-A}) \;\le\; (2 k^3 + k)^{k^2},
+  \]
+  and uniformly for every $k \ge 2$,
+  \[
+    4^{k^2} \, N(D, r_{A-A}) \;\le\; (3 k)^{k^2}.
+  \]
+  In information-theoretic terms, $H(U_A - U_A') - H(U_A) \ge \log_2\bigl(\frac{3k^2}{2k^2+1}\bigr)
+  \ge \log_2(4/3) \approx 0.41504$ bits for \emph{all} $k \ge 2$ (approaching
+  $\log_2(3/2) \approx 0.58496$ bits as $k \to \infty$), proving why torsion-free $\Z$-PFR cannot
+  collapse to zero-distance finite subgroups.
+  \item \emph{(Constructive Ruzsa Covering Lemma on $\Z$, \code{ruzsa_covering_lemma_Z}):}
+  For any nonempty finite sets $A, B \subset \Z$, greedy maximal disjoint-translate packing
+  constructs $X \subseteq A$ with $|X| \cdot |B| \le |A + B|$ and $A \subseteq X + B - B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), ordering $A = \{a_0 < \dots < a_{k-1}\}$ implies that for every pair $i < j$, the
+difference $a_j - a_i$ can equal $a_{j'} - a_{i'}$ at most once per choice of $i' \in \{0,\dots,k-1\}$
+and strictly increases in $j$ while decreasing in $i$; summing the diagonal $k^2$ plus the
+ordered upper triangle gives $E(A) \le k^2 + 2\sum_{t=1}^{k-1} t^2 = (2k^3+k)/3$. Applying
+weighted AM--GM (\code{nat_weighted_am_gm_list}) to weights $w(d) = r_{A-A}(d)$ and values
+$a(d) = r_{A-A}(d)$ gives $(k^2)^{k^2} N(D, r_{A-A}) \le E(A)^{k^2}$, which combines with~(1)
+and $3(2k^2+1) \le 9k^2 / (4/3)$ ($k \ge 2$) to yield~(2).
+\end{proof}
+\FloatBarrier
+
+\section{Pillar \texorpdfstring{$S_3$}{S3}: Intersective Polynomials, S\'ark\"ozy, and Multi-Polynomial Extremals}
+
+\code{Wave4Singularities/S3MultiPolySzemeredi.lean} targets the arithmetic obstructions and
+finite-field extremal landscape of Polynomial Szemer\'edi and S\'ark\"ozy theorems.
+
+\begin{theorem}[Berend--Bilu Refutation and All-Modulus Rootless Intersective $Q(y)$]
+\label{thm:s3-intersective}\leavevmode
+\begin{enumerate}
+  \item \emph{(Berend--Bilu False-Friend Refutation, \code{berend_bilu_mod8_refutation}):}
+  For every integer $y \in \Z$, $(y^2 - 2)(y^2 - 3)(y^2 - 6) \equiv 4 \text{ or } 6 \pmod 8$;
+  hence $8 \nmid (y^2 - 2)(y^2 - 3)(y^2 - 6)$ for all $y \in \Z$, so this classical
+  all-prime-solvable polynomial fails to be intersective modulo~$8$.
+  \item \emph{(All-Modulus Rootless Intersective Polynomial,
+  \code{all_modulus_rootless_intersective_Q}):}
+  Let $Q(y) = (y^2 - 13)(y^2 - 17)(y^2 - 221) \in \Z[y]$. Then $Q(y) \ne 0$ for every $y \in \Z$
+  (and $Q$ has no rational roots since $13, 17, 221$ are non-squares in $\Z$), yet for \emph{every}
+  positive integer $m \ge 1$ there exists $y \in \Z$ with $m \mid Q(y)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Factor $m$ into prime powers using CRT (\code{crt_poly_root}). For $p = 2$, $17 \equiv 1 \pmod 8$,
+so $y^2 \equiv 17 \pmod{2^e}$ is solvable for every $e \ge 1$ by \code{hensel_lift_two_adic_quad}.
+For $p = 13$, $17 \equiv 4 = 2^2 \pmod{13}$; for $p = 17$, $13 \equiv 30 \equiv 64 = 8^2 \pmod{17}$;
+both lift to all $p^e$ via \code{hensel_lift_odd_prime_quad}. For every other odd prime $p$, the
+multiplicativity of the quadratic-residue subgroup of $(\Z/p\Z)^\times$
+(\code{odd_prime_qr_structure}) guarantees that at least one of $13$, $17$, or $13 \cdot 17 = 221$
+is a nonzero quadratic residue modulo $p$, which lifts to all $p^e$ via
+\code{hensel_lift_odd_prime_quad}.
+\end{proof}
+
+\begin{theorem}[All-Odd-Prime Quadratic S\'ark\"ozy, 4-Term PET, and Finite-Field Multi-Poly Extremals]
+\label{thm:s3-extremals}\leavevmode
+\begin{enumerate}
+  \item \emph{(Quadratic S\'ark\"ozy Square-Root Bound,
+  \code{quadratic_sarkozy_sqrt_bound_all_primes}):}
+  For \emph{every} odd prime $p$ and every subset $A \subseteq \F_p$ satisfying
+  $(A - A) \cap \{x^2 : x \in \F_p^\times\} = \emptyset$, one has $|A|^2 \le p$.
+  \item \emph{(4-Term Polynomial PET Control, \code{four_term_poly_pet_control_fp}):}
+  For every prime $p \ge 5$, the polynomial configuration $\{x, x+y, x+2y, x+y^2\}$ over $\F_p$
+  satisfies exact $2$-step PET degree-lowering into linear configurations controlled by the
+  Gowers $U^2$-norm (explicit pure-integer Cauchy--Schwarz upper bound).
+  \item \emph{(Exact Multi-Polynomial and Quintic S\'ark\"ozy Extremals,
+  \code{multi_poly_quad_extremals_fp}, \code{multi_poly_cubic4_2026_frontier_fp},
+  \code{quintic_sarkozy_extremals_and_p101_resonance}):}
+  Table~\ref{tab:s3-extremals} records our pure-kernel exact extremals and constructive lower-bound
+  witnesses for $\{0, y, y^2\}$, the 2026 frontier pattern $\{0, y, 2y, y^3\}$, and quintic
+  S\'ark\"ozy ($5$th-power difference-free sets), highlighting the sharp $20$-point resonance spike
+  at $p = 101 \equiv 1 \pmod{25}$ (density $20/101 \approx 0.1980$ vs.\ $\sqrt{101} \approx 10.05$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Pure-kernel multi-polynomial and quintic S\'ark\"ozy extremals over $\F_p$
+(\code{S3MultiPolySzemeredi.lean}). Exact entries are proved universal over all
+subsets of $\F_p$; witness entries are certified constructive lower bounds.}
+\label{tab:s3-extremals}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pattern over $\F_p$ & Exact Kernel Determinations & Certified Witnesses \\
+\midrule
+$\{0, y, y^2\}$ & $p=3,5,7,11,13,17,19,23 \mapsto 2,2,3,4,4,5,5,6$ & $p=29 \mapsto \ge 7$ \\
+$\{0, y, 2y, y^3\}$ & $p=5,7,11,13,17 \mapsto 3,4,6,6,8$ & $p=19 \mapsto \ge 8$ \\
+Quintic ($x^5$) & $p=11,31,41 \mapsto 5, 8, 11$ & $p=61,71,101 \mapsto \ge 13, 14, 20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Pillar \texorpdfstring{$S_4$}{S4}: Cubic Inverse Dichotomy and Zero-Division Step-4 BCH on \texorpdfstring{$\UT_5(\Z)$}{UT5(Z)}}
+
+Motivated by the late-2026 high-characteristic $U^4$/$U^k$ inverse breakthroughs of
+Peluse~\cite{Peluse2026}, Mili\'cevi\'c~\cite{Milicevic2026}, and Green--Peluse~\cite{GreenPeluse2026}
+together with the classical low-characteristic obstruction of Tao--Ziegler~\cite{TaoZiegler2012},
+\code{Wave4Singularities/S4CubicInverseStep4BCH.lean} formalizes both the finite-field cubic
+integration dichotomy and the exact step-$4$ nilpotent Lie algebra composition law.
+
+\begin{theorem}[All-Prime Cubic Integration, Characteristic-$3$ Dichotomy, and Freiman Obstruction]
+\label{thm:s4-cubic}
+Let $\Delta_h P(x) = P(x+h) - P(x)$ denote the additive derivative operator on functions
+$P : (\N \to \Z) \to \Z$. Then:
+\begin{enumerate}
+  \item \emph{(High-Characteristic Cubic Integration, \code{symmetric_trilinear_integration_all_p_ge_5}):}
+  For every prime $p \ge 5$, dimension $n \ge 1$, and symmetric trilinear coefficient array
+  $c_{ijk} \in \Z$, there exists an explicit classical cubic polynomial $P(x) = 6^{-1} \sum_{i,j,k} c_{ijk} x_i x_j x_k \pmod p$
+  satisfying $\Delta_{h_1}\Delta_{h_2}\Delta_{h_3} P(x) \equiv \sum_{i,j,k} c_{ijk} h_{1,i} h_{2,j} h_{3,k} \pmod p$.
+  \item \emph{(Exact Characteristic-$3$ Classical Dichotomy,
+  \code{char3_classical_cubic_integrability_iff_zero_diag}):}
+  Over $\F_3^n$ ($n \ge 1$), a symmetric trilinear form $T(h_1,h_2,h_3) = \sum c_{ijk} h_{1,i} h_{2,j} h_{3,k}$
+  is integrable by a \emph{classical} map $P : \F_3^n \to \F_3$ ($\Delta^3 P \equiv T \pmod 3$)
+  if and only if $3 \mid c_{iii}$ for every diagonal index $i < n$.
+  \item \emph{(Tao--Ziegler Non-Classical $\Z/9\Z$ Phase, \code{tao_ziegler_nonclassical_cubic_phase_mod9}):}
+  The non-classical cubic phase $\varphi(x) = 2(x_0 \bmod 3) \in \Z/9\Z$ satisfies
+  $\Delta_{h_1}\Delta_{h_2}\Delta_{h_3}\varphi(x) \equiv 3 h_{1,0} h_{2,0} h_{3,0} \pmod 9$
+  and $\Delta_{h_1}\Delta_{h_2}\Delta_{h_3}\Delta_{h_4}\varphi(x) \equiv 0 \pmod 9$ for all
+  $x, h_1, h_2, h_3, h_4$, resolving the characteristic-$3$ diagonal obstruction.
+  \item \emph{(Freiman Homomorphism Affineness \& Alternating $\det_3$ Obstruction,
+  \code{freiman_2hom_is_affine_mod}, \code{freiman_trihom_alternating_det_obstruction}):}
+  Every global Freiman $2$-homomorphism modulo $p$ is affine ($F(x) - F(0)$ is additive mod $p$),
+  whereas for every odd prime $p$, the $3 \times 3$ determinant $\det_3(h_1,h_2,h_3)$ on $\F_p^3$
+  is a genuine trihomomorphism with $\det_3(e_0,e_1,e_2) = 1$ that \emph{no} function $P$ can
+  integrate ($\Delta^3 P \equiv \det_3 \pmod p$ forces $p \mid 2$, contradiction).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-Division $20$-Variable Step-$4$ Baker--Campbell--Hausdorff Identity on $\UT_5(\Z)$]
+\label{thm:s4-bch}
+Let $\UT_5(\Z)$ be the algebra of strictly upper-triangular $5 \times 5$ integer matrices
+($10$ free entries per matrix, satisfying $X^5 = 0$, \code{UT5.nilpotent_step4}). Define the
+cleared-denominator exponential part $\mathrm{expPart}_{24}(X) = 24 X + 12 X^2 + 4 X^3 + X^4$ and
+the pure-polynomial composition $Z_{24}(X,Y) \in \UT_5(\Z)$ satisfying
+$(24 I + \mathrm{expPart}_{24}(X))(24 I + \mathrm{expPart}_{24}(Y)) = 576 I + 24 Z_{24}(X,Y)$
+identically across all $20$ integer variables (\code{UT5.exp24_mul_eq_Z24}). Then for \emph{all}
+$X, Y \in \UT_5(\Z)$ (\code{UT5.step4_bch_ut5_exact_integer}), with $Z = Z_{24}(X,Y)$:
+\begin{align*}
+  55296\,Z - 1152\,Z^2 + 32\,Z^3 - Z^4
+  &\;=\; 1327104\,(X + Y) + 663552\,[X,Y] \\
+  &\quad {}+ 110592\,\bigl([X,[X,Y]] + [Y,[Y,X]]\bigr) - 55296\,[Y,[X,[X,Y]]].
+\end{align*}
+Dividing by $1{,}327{,}104 = 24^4 \cdot 4$ recovers the exact step-$4$ BCH formula
+$\log(\exp(X)\exp(Y)) = X + Y + \tfrac{1}{2}[X,Y] + \tfrac{1}{12}([X,[X,Y]] + [Y,[Y,X]])
+- \tfrac{1}{24}[Y,[X,[X,Y]]]$. Moreover, the degree-$4$ commutator is strictly non-vanishing on
+$\UT_5(\Z)$: for $X' = E_{01} + E_{23}$ and $Y' = E_{12} + E_{34}$,
+$[Y',[X',[X',Y']]]_{0,4} = 2 \ne 0$ (\code{UT5.malcev_coord_step4_nontrivial_witness}, proved with
+\emph{zero} Lean axioms \texttt{[]}).
+\end{theorem}
+
+\begin{proof}
+Each entry $(i,j)$ of $Z = Z_{24}(X,Y)$ is projected symbolically without duplicating $Z_{24}$.
+The top-corner entry $(0,4)$ decomposes cleanly into $8$ orthogonal jump-degree slices via two
+abstract-variable distributive identities (\code{ut5_a04_lhs_split}, \code{ut5_a04_rhs_split}),
+each slice closing over $2$--$8$ scalar integer variables in milliseconds.
+\end{proof}
+\FloatBarrier
+
+\section{Pillar \texorpdfstring{$S_5$}{S5}: Exact \texorpdfstring{$\SA_2 = 4N/7$}{SA2 = 4N/7}, Lasserre PSD Boundary, Kelley--Meka, and Seven New \texorpdfstring{$D=8$}{D=8} Shannon Records}
+
+\code{Wave4Singularities/S5Erdos142Stage1AndShannon.lean} establishes exact hierarchy laws for
+cyclic $3$-AP relaxations, all-$p$ Kelley--Meka moment boosting, ultrametric vs.\ carry-coupled
+Behrend barriers, and seven new $D=8$ odd-cycle Shannon capacity records.
+
+\begin{theorem}[Exact $\LP_1 = 2N/3$, Exact $\SA_2 = 4N/7$, and Lasserre Level-$1$ PSD Refutation]
+\label{thm:s5-hierarchy}
+Consider the cyclic $3$-AP independence relaxations on $\Z/N\Z$:
+\begin{enumerate}
+  \item \emph{($\LP_1$ and $\mathrm{Local}_2$, \code{lp1_and_local2_exact_two_thirds_all_odd_N}):}
+  For every odd $N \ge 3$, both the basic $\LP_1$ and local-$2$ relaxations have exact optimal value
+  $2N/3$ (attained by $x_i = 2/3$).
+  \item \emph{(Exact Level-$2$ Lifted Sherali--Adams, \code{sa2_lifted_exact_four_sevenths_all_odd_N},
+  \code{r3_cyclic_four_sevenths_all_odd_N}):}
+  For \emph{every} odd $N \ge 5$, every $\SA_2$-feasible pair $(x, y)$ scaled by $S > 0$ satisfies
+  $7 \sum_{i < N} x_i \le 4 N S$, and the uniform point $(x_i = 4/7,\; y_{ij} = 2/7\text{ for }i \ne j)$
+  is $\SA_2$-feasible attaining exact value $4N/7$. In particular, $7 r_3(\Z/N\Z) \le 4N$ for all
+  odd $N \ge 5$, already exhibiting a strict integrality gap $r_3(\Z/7\Z) = 3 < 4 = \SA_2(\Z/7\Z)$
+  at $N=7$.
+  \item \emph{(Exact Lasserre Level-$1$ PSD Boundary, \code{lasserre_psd_refutes_sa2_all_N_ge_8}):}
+  For the uniform $\SA_2$ optimum $x_i = 4/7$, $Y_{ii} = 4/7$, $Y_{ij} = 2/7$ ($i \ne j$), the
+  scaled Lasserre Schur quadratic form evaluates identically to
+  \[
+    49 \cdot \mathbf{1}^\top (Y - x x^\top) \mathbf{1}
+    \;=\; \sum_{i=0}^{N-1} \sum_{j=0}^{N-1} \bigl(49 Y_{ij} - 16\bigr)
+    \;=\; 2 N (7 - N).
+  \]
+  Consequently, the uniform $\SA_2$ optimum sits exactly on the Lasserre PSD boundary at $N = 7$
+  ($= 0$) and is \emph{strictly refuted} ($< 0$) by Lasserre Level-$1$ for \emph{every} $N \ge 8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(2), take any odd $N \ge 5$ and any residue $i \in \Z/N\Z$. Since $\gcd(N,2) = 1$, the five
+residues $i, i+1, i+2, i+3, i+4 \pmod N$ are pairwise distinct and host four cyclic $3$-APs:
+$(i,i+1,i+2)$, $(i+1,i+2,i+3)$, $(i+2,i+3,i+4)$, and $(i,i+2,i+4)$. Summing the four lifted
+$\SA_2$ exclusion inequalities $x_a + x_b + x_c - y_{ab} - y_{bc} - y_{ac} \le S$ together with
+pair constraints $y_{ab} \le x_a, x_b$ and averaging circularly over all $N$ shifts cancels all
+$y_{ij}$ variables and yields $7 \sum_i x_i \le 4 N S$ in three lines of integer arithmetic!
+For~(3), $N$ diagonal entries contribute $28 - 16 = 12$ and $N(N-1)$ off-diagonal entries
+contribute $14 - 16 = -2$, giving $12 N - 2 N(N-1) = 2 N (7 - N)$.
+\end{proof}
+
+\begin{theorem}[Kelley--Meka $L^p$ Boost, $p$-Adic Sphere Refutation, and Carry-Coupled Gains]
+\label{thm:s5-km-behrend}\leavevmode
+\begin{enumerate}
+  \item \emph{(All-$p \ge 1$ Kelley--Meka $L^p$ Moment Boost;
+  \code{kelley_meka_holder_lp_moment_boost_all_p}):}
+  For every finite list $A$, function $f : \alpha \to \N$, and exponent $p \ge 1$,
+  \[
+    \Bigl(\sum_{x \in A} f(x)\Bigr)^p \;\le\; |A|^{p-1} \sum_{x \in A} f(x)^p.
+  \]
+  \item \emph{(4-Factor Log-Loss Collapse Dichotomy, \code{km_four_factor_log_loss_collapse_iff}):}
+  In the $4$-factor Kelley--Meka exponent accounting $e_{\mathrm{tot}} = e_{\mathrm{sift}} +
+  e_{\mathrm{shift}} + e_{\mathrm{hold}} + e_{\mathrm{reg}}$, one reaches or surpasses the
+  Erd\H{o}s--Tur\'an exponent threshold $\theta_3 \ge 1/2$ if and only if $e_{\mathrm{tot}} \le 2$.
+  \item \emph{($p$-Adic Valuation Sphere Refutation, \code{padic_valuation_sphere_contains_all_kAPs}):}
+  Unlike Euclidean Behrend spheres, for every integer $p \ge 2$, valuation $v \ge 0$, and length
+  $k \ge 1$, the $p$-adic valuation sphere $\{x : v_p(x) = v\}$ contains the exact $k$-AP
+  $\{p^v + j p^{v+1} : 0 \le j < k\}$, refuting ultrametric sphere analogs of Behrend's construction.
+  \item \emph{(Carry-Coupled Strict Gains, \code{carry_coupled_strict_gain_witnesses}):}
+  Over $[0, M^2)$, allowing base-$M$ digit carries yields $3$-AP-free sets strictly exceeding the
+  carry-free $2$-digit product cap $r_3(M)^2$: $8 > 4$ at $M=4$, $10 > 6$ at $M=5$, and
+  $14 > 6$ at $M=6$ (proved strictly from \texttt{[propext]}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Seven New Pure-Kernel $D=8$ Odd-Cycle Shannon Capacity Records ($C_{63}$--$C_{81}$)]
+\label{thm:s5-shannon}
+Extending the seven $D=8$ records $C_{21}$--$C_{61}$ of \code{0TH-2026-084}, we construct explicit
+modular-linear independent sets in $C_n^{\boxtimes 8}$ certified by proved-sound $15\times$
+negation-symmetry verification in \code{S5Erdos142Stage1AndShannon.lean}
+(\code{c63_shannon_d8_record}--\code{c81_shannon_d8_record}, aggregated in
+\code{wave4_seven_shannon_d8_records_c63_to_c81}), establishing the seven new records in
+Table~\ref{tab:s5-shannon}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Seven new pure-kernel certified $D = 8$ odd-cycle Shannon capacity lower bounds
+($C_{63}$--$C_{81}$, \code{S5Erdos142Stage1AndShannon.lean}). Each certified decimal lower bound
+$L$ satisfies exact integer inequality $(10^{12} L)^8 \le \alpha(C_n^{\boxtimes 8}) \cdot 10^{96} <
+(10^{12} L + 1)^8$.}
+\label{tab:s5-shannon}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Cycle $C_n$ & Modulus $M$ & Weights $(c_0,c_1,c_2,c_3)$ & Sym.\ Limit & $\alpha(C_n^{\boxtimes 8}) \ge M n^4$ & Certified $\Theta(C_n) \ge$ \\
+\midrule
+$C_{63}$ & $55{,}518$  & $(1, 15, 235, 3525)$ & $3524$ & $874{,}572{,}888{,}798$   & $31.097430171525$ \\
+$C_{65}$ & $67{,}340$  & $(1, 16, 259, 4157)$ & $4143$ & $1{,}202{,}061{,}087{,}500$ & $32.358681497527$ \\
+$C_{67}$ & $71{,}556$  & $(1, 16, 267, 4281)$ & $4271$ & $1{,}441{,}933{,}614{,}276$ & $33.103061301593$ \\
+$C_{69}$ & $85{,}922$  & $(1, 17, 293, 4981)$ & $4980$ & $1{,}947{,}604{,}370{,}562$ & $34.370637906392$ \\
+$C_{73}$ & $107{,}748$ & $(1, 18, 328, 5909)$ & $5903$ & $3{,}059{,}853{,}671{,}268$ & $36.367427545004$ \\
+$C_{77}$ & $133{,}498$ & $(1, 19, 365, 6945)$ & $6934$ & $4{,}692{,}860{,}667{,}418$ & $38.364514579427$ \\
+$C_{81}$ & $163{,}620$ & $(1, 20, 404, 8097)$ & $8079$ & $7{,}043{,}304{,}490{,}020$ & $40.361942371103$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Cross-Pillar Bridges, Non-Vacuity Controls, and Lean~4.36.0 Verification Architecture}
+
+\code{Wave4Singularities/GrandBridgeAndControls.lean} pairs all five pillars with three explicit
+\code{REDUCTION_ONLY} cross-singularity couplings ($S_1 \to S_4$, $S_2 \to S_5$, $S_3 \to S_5$)
+and a concrete non-vacuity and adversarial boundary control suite
+(\code{non_vacuity_and_adversarial_boundary_controls}), certifying explicit instances across all
+five domains (including \code{finGroupZ3} hitting exact subgroup zero-leakage $3^9$, Berend--Bilu
+failure vs.\ $Q(y)$ divisibility by $8$ and $120$, characteristic-$3$ diagonal failure at $c=1$,
+the nontrivial $\UT_5(\Z)$ bracket $=2$, and the exact $N=7$ vs.\ $N=8$ Lasserre transition with
+the $3$-AP-free witness $\{0,1,3\} \subset \Z/7\Z$).
+
+The repository \code{0thernes/erdos-142-singularities-s1-s5-wave4} enforces five independent
+verification and provenance layers:
+\begin{enumerate}
+  \item \textbf{Zero-Mathlib Lean~4.36.0 Kernel:} All seven library modules in
+  \code{Wave4Singularities/}, the root barrel \code{Wave4Singularities.lean}, the Palomar
+  specification/solution pair \code{Challenge.lean}/\code{Solution.lean}, and
+  \code{VerifyAxioms.lean} compile under \texttt{autoImplicit = false} and
+  \texttt{warningAsError = true} with zero \texttt{sorry}, zero \texttt{admit}, zero
+  \code{native_decide}, and zero custom axioms in every production module (\code{Challenge.lean}
+  is isolated from default build targets).
+  \item \textbf{Verbatim Axiom Hygiene Audit:} \code{VerifyAxioms.lean} audits $64$ headline
+  declarations; every single declaration depends strictly on a subset of
+  \texttt{[propext, Classical.choice, Quot.sound]} (with \code{box3_product_coupled_eq_one} and
+  \code{UT5.malcev_coord_step4_nontrivial_witness} depending on \emph{zero} axioms \texttt{[]},
+  \code{quintic_sarkozy_extremals_and_p101_resonance} and
+  \code{carry_coupled_strict_gain_witnesses} depending strictly on \texttt{[propext]}, and
+  \code{freiman_2hom_is_affine_mod} depending strictly on \texttt{[propext, Quot.sound]}).
+  \item \textbf{Independent Kernel Replay:} Both
+  \code{lake env leanchecker --fresh Wave4Singularities} and
+  \code{lake env leanchecker --fresh Solution} exit with code~$0$.
+  \item \textbf{AST-Audited Zero-Float Oracle \& Live Tamper Rejection:}
+  \code{scripts/verify_wave4_s1_s5.py} parses its own AST to forbid \texttt{ast.Div}, float
+  literals, and floating-point libraries, independently recomputes all $S_1$--$S_5$ witnesses,
+  non-abelian $S_3$ GGMT checks, $Q(y)$ divisibility for $m \in [1,400]$, $20$ pseudorandom
+  $\UT_5(\Z)$ Step-$4$ BCH matrix pairs, and all $7$ $D=8$ Shannon records ($C_{63}$--$C_{81}$),
+  and under \texttt{--with-lean} verifies live kernel rejection of both synthetic \texttt{sorry}
+  and false ($1 = 2$) tamper files.
+  \item \textbf{Reproducible CI and Cryptographic Provenance:} Ubuntu GitHub Actions CI replays
+  all layers cleanly on every commit; frozen release PDF, clean-room arXiv tarball,
+  \code{CHECKSUMS.sha256}, DigiCert RFC~3161 TSA receipt, and Software Heritage SWHID are sealed
+  at release tag \texttt{v1.0.0}.
+\end{enumerate}
+
+\begin{remark}[Transparent AI-Assistance Disclosure and Peer-Review Status]
+AI systems were used during computational witness exploration, Lean~4 proof engineering, oracle
+construction, and LaTeX typesetting under the direction and verification of the author
+(Alexander Stephen Donahue, ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}).
+Every mathematical result stated in this paper is backed by kernel-checked Lean~4.36.0 proofs and
+independent exact-integer verification. This preprint is \textbf{not peer reviewed}; automated CI
+and formal kernel replay establish deductive soundness of the stated formalizations rather than
+external peer review.
+\end{remark}
+
+\begin{thebibliography}{15}
+
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical
+progression}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{BerendBilu1996}
+D.~Berend and Y.~Bilu, \emph{Polynomials with roots modulo every integer},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), 1663--1671.
+
+\bibitem{BergelsonLeibman1996}
+V.~Bergelson and A.~Leibman, \emph{Polynomial extensions of van der Waerden's and Szemer\'edi's
+theorems}, J.\ Amer.\ Math.\ Soc.\ \textbf{9} (1996), 725--753.
+
+\bibitem{BloomErdosProblems}
+T.~F.~Bloom, \emph{Erd\H{o}s Problems: Problem \#142},
+\url{https://www.erdosproblems.com/142}, accessed December 2026.
+
+\bibitem{BloomSisask2023}
+T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term
+arithmetic progressions}, arXiv:2309.02353 (2023).
+
+\bibitem{ErdosTuran1936}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On some sequences of integers},
+J.\ London Math.\ Soc.\ \textbf{11} (1936), 261--264.
+
+\bibitem{GGMT2023}
+W.~T.~Gowers, B.~Green, F.~Manners, and T.~Tao, \emph{On a conjecture of Marton},
+arXiv:2311.05762 (2023).
+
+\bibitem{GGMT2024}
+W.~T.~Gowers, B.~Green, F.~Manners, and T.~Tao, \emph{Marton's conjecture in abelian groups with
+bounded torsion}, arXiv:2404.02244 (2024).
+
+\bibitem{GreenPeluse2026}
+B.~Green and S.~Peluse, \emph{A polynomial inverse theorem for the $U^4(\mathbf{F}_p^n)$-norm},
+arXiv:2612.13906 (December 2026).
+
+\bibitem{JLLOS2025}
+M.~Jaber, Y.~P.~Liu, S.~Lovett, A.~Ostuni, and M.~Sawhney, \emph{Quasipolynomial bounds for the
+corners theorem}, arXiv:2504.07006 (2025).
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions},
+Proc.\ 64th IEEE FOCS (2023), 933--973.
+
+\bibitem{LengSahSawhney2024}
+J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem},
+arXiv:2402.17995 (2024).
+
+\bibitem{Milicevic2026}
+L.~Mili\'cevi\'c, \emph{A quasipolynomial inverse theorem for the $\mathsf{U}^k(\mathbb{F}_p^n)$
+norm in the high characteristic}, arXiv:2609.33733 (September 2026).
+
+\bibitem{Peluse2026}
+S.~Peluse, \emph{Another proof of the $U^4(\mathbf{F}_p^n)$-inverse theorem},
+arXiv:2609.15788 (September 2026).
+
+\bibitem{Rankin1961}
+R.~A.~Rankin, \emph{Sets of integers containing not more than a given number of terms in
+arithmetical progression}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961),
+332--344.
+
+\bibitem{TaoZiegler2012}
+T.~Tao and T.~Ziegler, \emph{The inverse conjecture for the Gowers norm over finite fields in low
+characteristic}, Ann.\ Comb.\ \textbf{16} (2012), 121--188 (arXiv:1101.1469).
+
+\end{thebibliography}
+
+\end{document}

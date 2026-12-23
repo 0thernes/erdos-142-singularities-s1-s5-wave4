@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.ilean
+*.c
+*.o
+paper/build/
+__pycache__/
+*.pyc
+verify_axioms_ci.txt

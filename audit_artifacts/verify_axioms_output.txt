@@ -1,0 +1,102 @@
+'Wave4Singularities.Core.int_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.Core.nat_weighted_am_gm_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.Core.zero_log_gibbs_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.Core.crt_poly_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.Core.hensel_lift_odd_prime_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.Core.hensel_lift_two_adic_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S1.box3_product_coupled_eq_one' does not depend on any axioms
+'Wave4Singularities.S1.box3_flat_box_exponential_blindspot_all_n' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S1.nof_discrepancy_communication_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S1.c3_Z3_exact_eq_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S1.c3_f3_all_n_ge_1_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S1.sq2_f2_universal_three_quarters_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S1.sq2_f2_exact_n1_and_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S1.sq2_Z5_upper_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S1.sq2_cyclic_exact_N2_to_N5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S2.zero_log_shannon_subadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S2.zero_log_strong_subadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S2.FinGroup.ggmt_entropic_ruzsa_triangle_zero_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S2.FinGroup.subgroup_zero_entropic_ruzsa_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S2.exact_max_additive_energy_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S2.ap_attains_max_additive_energy_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S2.z_boundary_shannon_entropy_leakage_all_sets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S2.ruzsa_covering_lemma_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S3.berend_bilu_mod8_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S3.odd_prime_qr_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S3.all_modulus_rootless_intersective_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S3.quadratic_sarkozy_sqrt_bound_all_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S3.four_term_poly_pet_control_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S3.multi_poly_quad_extremals_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S3.multi_poly_cubic4_2026_frontier_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S3.quintic_sarkozy_extremals_and_p101_resonance' depends on axioms: [propext]
+'Wave4Singularities.S4.symmetric_trilinear_integration_all_p_ge_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S4.char3_classical_cubic_integrability_iff_zero_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S4.tao_ziegler_nonclassical_cubic_phase_mod9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S4.freiman_2hom_is_affine_mod' depends on axioms: [propext, Quot.sound]
+'Wave4Singularities.S4.freiman_trihom_alternating_det_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S4.UT5.exp24_mul_eq_Z24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S4.UT5.step4_bch_ut5_exact_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S4.UT5.malcev_coord_step4_nontrivial_witness' does not depend on any axioms
+'Wave4Singularities.S5.lp1_and_local2_exact_two_thirds_all_odd_N' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S5.sa2_lifted_exact_four_sevenths_all_odd_N' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S5.r3_cyclic_four_sevenths_all_odd_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.lasserre_psd_refutes_sa2_all_N_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.kelley_meka_holder_lp_moment_boost_all_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S5.km_four_factor_log_loss_collapse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.padic_valuation_sphere_contains_all_kAPs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.S5.carry_coupled_strict_gain_witnesses' depends on axioms: [propext]
+'Wave4Singularities.S5.c63_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.c65_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.c67_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.c69_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.c73_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.c77_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.c81_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4Singularities.S5.wave4_seven_shannon_d8_records_c63_to_c81' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.Bridge.reduction_only_s1_s4_box_to_u4_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.Bridge.reduction_only_s2_s5_entropy_leakage_meets_lp_boost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.Bridge.reduction_only_s3_s5_intersectivity_and_padic_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave4Singularities.Bridge.non_vacuity_and_adversarial_boundary_controls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PalomarSolution.solution_s1_corners_squares_and_flat_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarSolution.solution_s2_ggmt_and_z_boundary_leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarSolution.solution_s3_intersectivity_and_sarkozy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarSolution.solution_s4_cubic_inverse_and_step4_bch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarSolution.solution_s5_sa2_lasserre_and_shannon_c63_to_c81' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

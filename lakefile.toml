@@ -1,0 +1,19 @@
+name = "erdos_142_singularities_s1_s5_wave4"
+version = "1.0.0"
+defaultTargets = ["Wave4Singularities", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Wave4Singularities"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"
